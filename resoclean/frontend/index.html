@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolume Layer Cleanup</title>
+    <link rel="stylesheet" href="static/styles.css?v=2">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Layer Cleanup</h1>
+                <button type="button" id="btn-refresh" class="btn-icon" title="Refresh Layers">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6"></path>
+                        <path d="M1 20v-6h6"></path>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="header-right">
+                <div class="composition-info" id="comp-info">SELECT ALL LAYERS YOU WISH TO KEEP</div>
+                <button type="button" id="btn-cleanup" class="btn-cleanup">Run Cleanup</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="loading-indicator" class="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Connecting to Resolume...</p>
+            </div>
+
+            <div id="error-container" class="error-container" style="display: none;">
+                <h3>Connection Failed</h3>
+                <p id="error-text">Could not connect to Resolume.</p>
+                <div class="troubleshooting">
+                    <p>Troubleshooting:</p>
+                    <ul>
+                        <li>Ensure Resolume Arena/Avenue is running.</li>
+                        <li>Check <strong>Arena > Preferences > Web Server</strong> is Enabled.</li>
+                        <li>Verify port matches configuration (default 8080).</li>
+                    </ul>
+                </div>
+                <button id="btn-retry" class="btn-retry" type="button">Retry Connection</button>
+            </div>
+
+            <div class="table-container">
+                <table id="layers-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox" id="select-all"></th>
+                            <th style="width: 50px;">#</th>
+                            <th>Name</th>
+                            <th>Deck</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="layers-body">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+
+
+            <div id="status-msg" class="status-message"></div>
+        </main>
+    </div>
+    <script src="/static/app.js?v=9"></script>
+</body>
+
+</html>
